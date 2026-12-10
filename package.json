@@ -27,6 +27,7 @@
   },
   "files": [
     "src",
+    "images",
     "README.md",
     "LICENSE"
   ],
