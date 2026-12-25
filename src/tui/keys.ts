@@ -31,9 +31,18 @@ export function installKeys(context: Context): () => void {
     if (event.eventType === "release") return
     state.active?.(event)
   }
-  context.renderer.keyInput.on("keypress", dispatch)
+  // OpenCode's keymap attaches with prependListener, so a normal listener runs
+  // too late: the host can consume Up/Down (prompt history, dialog navigation,
+  // etc.) before the dialog sees them. Prepend so the dialog gets first claim
+  // and can stop propagation while it is open.
+  const keyInput = context.renderer.keyInput
+  if (typeof keyInput.prependListener === "function") {
+    keyInput.prependListener("keypress", dispatch)
+  } else {
+    keyInput.on("keypress", dispatch)
+  }
   return () => {
-    context.renderer.keyInput.off("keypress", dispatch)
+    keyInput.off("keypress", dispatch)
     state.renderers.delete(context.renderer)
     state.active = undefined
   }
@@ -57,20 +66,30 @@ export function isEscape(event: KeyEvent): boolean {
   return event.name === "escape" || event.name === "esc"
 }
 
+function normalizedName(event: KeyEvent): string {
+  return String(event.name ?? "")
+    .toLowerCase()
+    .replace(/[_-]/g, "")
+}
+
 export function isUp(event: KeyEvent): boolean {
-  return event.name === "up" || event.name === "arrow_up"
+  const name = normalizedName(event)
+  return name === "up" || name === "arrowup" || name === "kpup"
 }
 
 export function isDown(event: KeyEvent): boolean {
-  return event.name === "down" || event.name === "arrow_down"
+  const name = normalizedName(event)
+  return name === "down" || name === "arrowdown" || name === "kpdown"
 }
 
 export function isLeft(event: KeyEvent): boolean {
-  return event.name === "left" || event.name === "arrow_left"
+  const name = normalizedName(event)
+  return name === "left" || name === "arrowleft" || name === "kpleft"
 }
 
 export function isRight(event: KeyEvent): boolean {
-  return event.name === "right" || event.name === "arrow_right"
+  const name = normalizedName(event)
+  return name === "right" || name === "arrowright" || name === "kpright"
 }
 
 export function consume(event: KeyEvent): void {
