@@ -1,3 +1,4 @@
+/** @jsxImportSource @opentui/solid */
 import type { Context } from "@opencode/plugin/tui/context"
 import type { ScrollBoxRenderable } from "@opentui/core"
 import { For, Show, createEffect, createSignal } from "solid-js"

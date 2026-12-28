@@ -1,3 +1,4 @@
+/** @jsxImportSource @opentui/solid */
 import type { Context } from "@opencode/plugin/tui/context"
 import { ProviderSelectionRpc } from "../rpc.js"
 import type { CandidateRpc, CandidatesResult, ModelRefRpc, ProjectStateRpc } from "../rpc.js"

@@ -1,3 +1,4 @@
+/** @jsxImportSource @opentui/solid */
 import { Plugin } from "@opencode/plugin/tui"
 import { installKeys } from "./tui/keys.js"
 import { runProviderSelection } from "./tui/run.js"

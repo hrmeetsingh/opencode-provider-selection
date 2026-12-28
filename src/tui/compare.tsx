@@ -1,3 +1,4 @@
+/** @jsxImportSource @opentui/solid */
 import type { Context } from "@opencode/plugin/tui/context"
 import { Show, createSignal } from "solid-js"
 import type { CandidateRpc } from "../rpc.js"
